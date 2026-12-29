@@ -96,3 +96,12 @@ code{display:block;direction:ltr;font-size:clamp(1.1rem,5vw,1.7rem);background:#
 .join small{color:#a9bbe0}
 @media(max-width:760px){.about-card{padding:18px 14px}.feats{grid-template-columns:1fr}}
 @media(min-width:761px) and (max-height:760px){.about-card{padding:12px 24px}.intro{font-size:1.05rem;margin:2px 0 8px}.feat{padding:6px 12px}.feat i{font-size:1.3rem}.feat p{font-size:.85rem}.join{margin-top:10px;padding:8px}.join .actions{margin:6px 0 2px}}
+
+/* تب لغزان و کشش الاستیک */
+.links{position:relative;gap:8px}
+.links a,.links a.on{position:relative;z-index:1;border:0;padding:6px 18px;border-radius:99px;transition:color .3s}
+.links a.on{color:#fff}
+.links .pill{position:absolute;z-index:0;border-radius:99px;background:linear-gradient(180deg,#12d6ff,#0a7cf0);box-shadow:0 0 18px rgba(0,190,255,.6)}
+.elastic{transition:translate .7s cubic-bezier(.25,2.6,.4,1),transform .2s,color .3s!important}
+.elastic.pulling{transition:translate .08s linear,transform .2s,color .3s!important}
+@media(max-width:760px){.links{gap:6px!important}.links a,.links a.on{padding:4px 12px}}
