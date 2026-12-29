@@ -109,3 +109,4 @@ html,body,#pages{overscroll-behavior:none}
 #pages{direction:ltr}
 #pages>.page{direction:rtl}
 [dir=ltr] #pages>.page{direction:ltr}
+
