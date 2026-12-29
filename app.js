@@ -219,23 +219,4 @@ if ($('#pages')) {
   new ResizeObserver(() => move(false)).observe(bar);
   links.forEach(a => new ResizeObserver(() => move(false)).observe(a));
   move(false);
-
-  links.forEach(a => a.addEventListener('click', () => {
-    document.querySelectorAll('#pages .body').forEach(b => b.animate([
-      { transform: 'scale(1,1)' }, { transform: 'scale(1.07,.86)', offset: .3 }, { transform: 'scale(.96,1.07)', offset: .65 },
-      { transform: 'scale(1.02,.98)', offset: .83 }, { transform: 'scale(1,1)' }
-    ], { duration: 1100, easing: 'ease-in-out' }));
-  }));
-}
-if (matchMedia('(pointer: fine)').matches) {
-  document.querySelectorAll('.btn, .links a').forEach(el => {
-    el.classList.add('elastic');
-    el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect(), [x0, y0] = (el.style.translate || '0px 0px').split(' ').map(parseFloat);
-      const dx = e.clientX - (r.left - x0 + r.width / 2), dy = e.clientY - (r.top - (y0 || 0) + r.height / 2);
-      el.classList.add('pulling');
-      el.style.translate = `${dx * .25}px ${dy * .4}px`;
-    });
-    el.addEventListener('pointerleave', () => { el.classList.remove('pulling'); el.style.translate = '0px 0px'; });
-  });
 }
