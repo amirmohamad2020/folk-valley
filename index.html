@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folk Valley SMP</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body class="deck">
+  <nav>
+    <div class="top"><span class="btn main" aria-disabled="true" data-t="registerSoon"></span><span class="btn" aria-disabled="true">🌐 <span data-t="langSoon"></span></span></div>
+    <b class="brand"><svg width="42" height="44" viewBox="0 0 40 42" aria-hidden="true"><path d="M20 0 40 10 20 20 0 10Z" fill="#6fd34a"/><path d="M0 10 20 20V42L0 32Z" fill="#8a5a36"/><path d="M40 10 20 20V42L40 32Z" fill="#6b4327"/><path d="M0 10 20 20 40 10V16L34 17V22L27 22V24L20 27 13 22V24L6 19 0 18Z" fill="#4caf38"/></svg><span>Folk <span class="valley">Valley</span></span></b>
+    <div class="links"><a href="#home"><span data-t="home"></span></a><a href="#about"><span data-t="about"></span></a><a href="#rules"><span data-t="rulesTitle"></span></a></div>
+  </nav>
+<main id="pages">
+<section class="page one" id="home">
+  <div class="body hero">
+    <div>
+      <h1>Folk <span class="valley">Valley</span></h1>
+      <p class="lead" data-t="tagline"></p><div class="line">◆</div>
+    </div>
+    <div class="card status">
+      <div class="badge" id="status"><span class="dot"></span><span id="statusText"></span></div>
+      <div class="ipbox"><small data-t="yourIp"></small><bdi id="ip" dir="ltr"></bdi><button class="btn" id="copyIp" type="button" data-t="copy"></button></div>
+      <p class="big" id="count">—</p><p data-t="players"></p>
+      <span class="btn main" aria-disabled="true" data-t="registerSoon"></span>
+    </div>
+  </div>
+</section>
+<section class="page two" id="about">
+  <div class="body">
+    <h2 data-t="aboutTitle"></h2><div class="line">◆</div>
+    <div class="grid"><div class="card"><i>🎯</i><h3 data-t="c1"></h3><p data-t="c1t"></p></div><div class="card"><i>👥</i><h3 data-t="c2"></h3><p data-t="about1"></p><p data-t="about2"></p></div><div class="card"><i>💙</i><h3 data-t="c3"></h3><p data-t="c3t"></p></div></div>
+    <div class="actions"><span class="btn main" aria-disabled="true" data-t="registerSoon"></span><a class="btn" id="rubika" target="_blank" rel="noopener noreferrer"></a></div>
+  </div>
+</section>
+<section class="page two" id="rules">
+  <div class="body">
+    <h2 data-t="rulesTitle"></h2><div class="line">◆</div>
+    <ol id="ruleList" class="grid"></ol>
+    <p class="warn">👑 <span data-t="important"></span></p>
+  </div>
+</section>
+</main>
+</body>
+</html>
