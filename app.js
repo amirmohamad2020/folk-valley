@@ -130,14 +130,20 @@ info = {
 render();
 if ($('#status')) {
   // وضعیت سرور از سرویس رایگان mcstatus.io
-  const refresh = () => fetch('https://api.mcstatus.io/v2/status/java/' + info.address)
+  const ask = address => fetch('https://api.mcstatus.io/v2/status/java/' + address)
     .then(r => r.json())
-    .then(s => {
-      const off = !s.online || !s.players?.max || /offline/i.test(s.version?.name_clean || '');
-      state = off ? { online: false } : { online: true, players: s.players.online, max: s.players.max };
+    .then(s => !s.online || !s.players?.max || /offline/i.test(s.version?.name_clean || '')
+      ? { online: false }
+      : { online: true, players: s.players.online, max: s.players.max });
+  // اگر Aternos پورت را عوض کرده باشد، بدون پورت هم امتحان می‌شود
+  const refresh = async () => {
+    try {
+      let s = await ask(info.address);
+      if (!s.online) s = await ask(info.address.split(':')[0]);
+      state = s;
       render();
-    })
-    .catch(() => {});
+    } catch {}
+  };
   refresh(); setInterval(refresh, 60000);
 }
 if ($('#form')) {
